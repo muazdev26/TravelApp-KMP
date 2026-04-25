@@ -23,6 +23,9 @@ pluginManagement {
         id("com.android.application") version "8.2.1"
     }
 }
+plugins {
+    id("org.gradle.toolchains.foojay-resolver-convention") version "0.10.0"
+}
 
 dependencyResolutionManagement {
     repositories {

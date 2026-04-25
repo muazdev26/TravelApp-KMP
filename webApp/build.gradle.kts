@@ -29,7 +29,7 @@ afterEvaluate {
 
 kotlin {
     js(IR) {
-        moduleName = "webApp"
+        outputModuleName.set("webApp")
         browser {
             commonWebpackConfig {
                 outputFileName = "webApp.js"
@@ -40,7 +40,7 @@ kotlin {
 
     @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
     wasmJs {
-        moduleName = "webApp"
+        outputModuleName.set("webApp")
         browser {
             commonWebpackConfig {
                 devServer = (devServer ?: KotlinWebpackConfig.DevServer()).apply {

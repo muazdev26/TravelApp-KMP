@@ -11,14 +11,19 @@ plugins {
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.kotlinxSerialization)
-    id("com.android.library")
+    alias(libs.plugins.androidKotlinMultiplatform)
     id("com.codingfeline.buildkonfig") version "+"
 }
 
 version = "1.0"
 
 kotlin {
-    androidTarget()
+    android {
+        namespace = "com.example.travelapp_kmp"
+        //noinspection GradleDependency
+        compileSdk = 36
+        minSdk = 24
+    }
 
     jvm("desktop")
     iosX64()
@@ -65,8 +70,8 @@ kotlin {
                 implementation(compose.ui)
                 implementation(compose.foundation)
                 implementation(compose.material3)
+                implementation(compose.materialIconsExtended)
                 implementation(compose.runtime)
-                @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
                 implementation(compose.components.resources)
 
                 //ktor-client
@@ -116,22 +121,6 @@ kotlin {
     }
 }
 
-
-android {
-    compileSdk = 34
-    namespace = "com.example.travelapp_kmp"
-    sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
-    defaultConfig {
-        minSdk = 24
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_19
-        targetCompatibility = JavaVersion.VERSION_19
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.0"
-    }
-}
 
 @Suppress("TooGenericExceptionCaught")
 configure<BuildKonfigExtension> {
